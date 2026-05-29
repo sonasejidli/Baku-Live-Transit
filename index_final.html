@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakı Canlı Nəqliyyat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div id="header-left">
+      <div id="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#3b82f6"/>
+          <path d="M6 19l4-8 4 4 4-6 4 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="app-title">Bakı Canlı Nəqliyyat</span>
+      </div>
+      <span id="live-badge"><span class="live-dot"></span>Canlı</span>
+    </div>
+    <div id="stats">
+      <div class="stat-box">
+        <div class="stat-num" id="stat-active">0</div>
+        <div class="stat-label">Aktiv</div>
+      </div>
+      <div class="stat-box warn">
+        <div class="stat-num" id="stat-delay">0</div>
+        <div class="stat-label">Gecikən</div>
+      </div>
+      <div class="stat-box ok">
+        <div class="stat-num" id="stat-ontime">0</div>
+        <div class="stat-label">Vaxtında</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="stat-speed">0</div>
+        <div class="stat-label">km/h ort.</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANOMALY ALERTS -->
+  <div id="anomaly-container"></div>
+
+  <!-- MAIN LAYOUT -->
+  <div id="layout">
+
+    <!-- LEFT: MAP -->
+    <div id="map-wrap">
+      <div id="filters">
+        <button class="filter-btn active" onclick="filterRoute('all', this)">Hamısı</button>
+        <button class="filter-btn r5"  onclick="filterRoute('5', this)">Marşrut 5</button>
+        <button class="filter-btn r18" onclick="filterRoute('18', this)">Marşrut 18</button>
+        <button class="filter-btn r65" onclick="filterRoute('65', this)">Marşrut 65</button>
+        <button class="filter-btn r106" onclick="filterRoute('106', this)">Marşrut 106</button>
+      </div>
+      <div id="map"></div>
+    </div>
+
+    <!-- RIGHT: SIDEBAR -->
+    <aside id="sidebar">
+
+      <!-- BUS LIST -->
+      <div id="bus-section">
+        <div id="bus-section-header">
+          <span class="section-title">Avtobuslar</span>
+          <span id="bus-update-time" class="update-time"></span>
+        </div>
+        <div id="bus-list">
+          <div class="loading-placeholder">
+            <div class="spinner"></div>
+            <span>Yüklənir...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI CHAT -->
+      <div id="ai-chat-panel">
+        <div id="ai-chat-header">
+          <div id="ai-chat-title">
+            <div id="ai-avatar">✦</div>
+            <div>
+              <div id="ai-name">AI Asistent</div>
+              <div id="ai-status">Hazırdır</div>
+            </div>
+          </div>
+        </div>
+        <div id="chat-msgs">
+          <div class="msg ai welcome-msg">
+            Salam! Mən Bakı nəqliyyat sistemi haqqında suallarınıza cavab verirəm. 🚌
+          </div>
+        </div>
+        <div id="chat-input-row">
+          <input id="chat-in" placeholder="Sual verin..." autocomplete="off"
+            onkeydown="if(event.key==='Enter') sendChat()">
+          <button id="send-btn" onclick="sendChat()" aria-label="Göndər">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M14 8L2 2l2 6-2 6 12-6z" fill="white"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBSexAyixhrjCCMzN9sVrVcsngcn-RqTcE&callback=initMap" async defer></script>
+</body>
+</html>
